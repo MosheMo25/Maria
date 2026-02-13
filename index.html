@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Para Maria 💖</title>
+
+<style>
+
+body{
+  margin:0;
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  overflow:hidden;
+  font-family:Arial,sans-serif;
+  background:url("fondo.gif") no-repeat center center/cover;
+}
+body::before{
+  content:"";
+  position:fixed; inset:0;
+  background:rgba(0,0,0,.35);
+  z-index:-1;
+}
+
+.card{
+  background: rgba(255,255,255,.65);
+  padding:40px;
+  border-radius:20px;
+  text-align:center;
+  width:360px;
+  backdrop-filter: blur(8px);
+  box-shadow:0 10px 30px rgba(0,0,0,.3);
+}
+
+.buttons{
+  display:flex;
+  justify-content:center;
+  gap:15px;
+  margin-top:20px;
+  position:relative;
+}
+
+/* estilos generales */
+button{
+  padding:10px 25px;
+  border:none;
+  border-radius:20px;
+  cursor:pointer;
+  font-size:16px;
+  transition:.2s;
+}
+
+/* Sí */
+#yesBtn{
+  background:#ff4d88;
+  color:#fff;
+}
+#yesBtn:hover{ transform:scale(1.06); }
+
+/* Placeholder del NO (solo ocupa espacio) */
+#noSpot{
+  width: 96px;           /* ajusta si quieres */
+  height: 40px;          /* ajusta si quieres */
+  border-radius:20px;
+}
+
+/* NO real (se posiciona encima del placeholder) */
+#noBtn{
+  background:#ddd;
+  position:fixed;
+  z-index:10;
+  left: -9999px;   /* para que NO aparezca raro al inicio */
+  top: -9999px;
+}
+
+.message{
+  margin-top:18px;
+  font-weight:bold;
+  font-size:18px;
+  color:#ff2e75;
+}
+</style>
+</head>
+
+<body>
+  <div class="card">
+    <h1>Hola Maria 💕</h1>
+    <h2>Entonces, ¿ahora sí me vas a hacer caso? 💖</h2>
+
+    <div class="buttons">
+      <button id="yesBtn">Sí 💗</button>
+      <div id="noSpot"></div>
+    </div>
+
+    <p>Por favor 🥺❤️</p>
+    <div class="message" id="message"></div>
+  </div>
+
+  <!-- botón NO real fuera de la card -->
+  <button id="noBtn">No 🙈</button>
+
+<script>
+const noBtn = document.getElementById("noBtn");
+const noSpot = document.getElementById("noSpot");
+const yesBtn = document.getElementById("yesBtn");
+const message = document.getElementById("message");
+
+function placeNoOnSpot() {
+  const r = noSpot.getBoundingClientRect();
+  // centra el botón No sobre el placeholder
+  const x = r.left + (r.width - noBtn.offsetWidth) / 2;
+  const y = r.top + (r.height - noBtn.offsetHeight) / 2;
+  noBtn.style.left = x + "px";
+  noBtn.style.top  = y + "px";
+}
+
+function moveButton() {
+  const padding = 12;
+  const maxX = window.innerWidth - noBtn.offsetWidth - padding;
+  const maxY = window.innerHeight - noBtn.offsetHeight - padding;
+
+  const randomX = Math.floor(Math.random() * (maxX - padding + 1)) + padding;
+  const randomY = Math.floor(Math.random() * (maxY - padding + 1)) + padding;
+
+  noBtn.style.left = randomX + "px";
+  noBtn.style.top  = randomY + "px";
+}
+
+// Colócalo bien al cargar (y al ajustar tamaño)
+window.addEventListener("load", () => {
+  placeNoOnSpot();
+});
+window.addEventListener("resize", placeNoOnSpot);
+
+// Huye
+noBtn.addEventListener("mouseenter", moveButton);
+noBtn.addEventListener("touchstart", moveButton, { passive: true });
+
+// Mensaje al Sí
+yesBtn.addEventListener("click", () => {
+  message.textContent = "Siempre hay una primera vez 💖✨";
+});
+</script>
+
+</body>
+</html>
